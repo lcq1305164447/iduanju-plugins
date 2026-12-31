@@ -38,15 +38,6 @@
    "description": "海角情（haijiaolove.xyz）插件：最新/海角母子/父女/姐弟/嫂子/人妻/原创/合集/短剧/视频 分类，列表、搜索与联想、详情分集；abyssplayer 解密输出 720p/1080p 直链，peeplayer 走 native.m3u8 标准 HLS 播放"
   },
   {
-   "id": "com.huangjunjie.aiyinhang",
-   "name": "AI淫航",
-   "manifest": "aiyinhang/manifest.json",
-   "type": "shortdrama",
-   "adult": true,
-   "version": "1.0.1",
-   "description": "AI淫航：主站打不开时自动轮换备用域名。成人内容，仅限年满 18 周岁。"
-  },
-  {
    "id": "com.huangjunjie.huangguotop",
    "name": "黄果短剧榜",
    "manifest": "huangguotop/manifest.json",
