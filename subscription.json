@@ -16,8 +16,8 @@
    "manifest": "insav/manifest.json",
    "type": "video",
    "adult": true,
-   "version": "1.1.8",
-   "description": "INSAV 1.1.8: 修复安卓海报全白（移除把封面换成 data: URL 的 normalizePosters，恢复 coverTransform 宿主解码）；播放路径不变。"
+   "version": "1.1.9",
+   "description": "INSAV 1.1.9: 海报请求带 Referer/UA，并写入封面诊断日志（insav-cover）定位无海报原因。"
   },
   {
    "id": "com.avple.videosource",

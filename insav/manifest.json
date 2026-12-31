@@ -2,11 +2,11 @@
  "schema": 1,
  "id": "com.idj.insav.auto",
  "name": "INSAV",
- "version": "1.1.8",
+ "version": "1.1.9",
  "author": {
   "name": "大佬666"
  },
- "description": "INSAV 1.1.8: 修复安卓海报全白（移除把封面换成 data: URL 的 normalizePosters，恢复 coverTransform 宿主解码）；播放路径不变。",
+ "description": "INSAV 1.1.9: 海报请求带 Referer/UA，并写入封面诊断日志（insav-cover）定位无海报原因。",
  "type": "video",
  "adult": true,
  "language": [
@@ -43,7 +43,7 @@
  ],
  "integrity": {
   "files": {
-   "insav.js": "sha256-N+iuYSMVzm7ihhZ7zuNdKmSe2spbJTtJ8mYU1yYIm4c="
+   "insav.js": "sha256-UX3DvgFJxhYZ1q3FUFiugu1GbP07e1KDCkCqVLWsdNY="
   }
  }
 }

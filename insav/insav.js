@@ -164,6 +164,26 @@ function coverUrl(cfg, thumb) {
 // .txt 里是 data:image/jpeg;base64 文本，不是图片字节；宿主只在 xor transform
 // 分支里做 dataUrl 解码，maxBytes:0 表示不做 xor、只解 data URL。
 var COVER_TRANSFORM = { type: 'xor', key: 'x', maxBytes: 0, dataUrl: true };
+function coverHeaders(cfg) { return { Referer: cfg.api, 'User-Agent': UA }; }
+var coverDiagDone = false;
+async function diagCover(cfg, items) {
+	if (coverDiagDone) return;
+	var first = (items || []).filter(function (o) { return o && o.cover; })[0];
+	if (!first) return;
+	coverDiagDone = true;
+	try {
+		host.log('insav-cover', 'api=' + cfg.api + ' img=' + cfg.img + ' cover=' + first.cover);
+		var r = await host.http.request({ url: first.cover, method: 'GET', responseType: 'text', timeout: 8000, headers: coverHeaders(cfg) });
+		var body = r && typeof r.body === 'string' ? r.body : '';
+		host.log('insav-cover', 'txt status=' + (r && r.status) + ' len=' + body.length + ' head=' + JSON.stringify(body.slice(0, 60)));
+		var raw = first.cover.replace(/\.txt$/, '');
+		var r2 = await host.http.request({ url: raw, method: 'GET', responseType: 'text', timeout: 8000, headers: coverHeaders(cfg) });
+		var body2 = r2 && typeof r2.body === 'string' ? r2.body : '';
+		host.log('insav-cover', 'raw status=' + (r2 && r2.status) + ' len=' + body2.length + ' head=' + JSON.stringify(body2.slice(0, 60)));
+	} catch (e) {
+		try { host.log('insav-cover', 'diag error ' + String((e && e.code) || e)); } catch (_) {}
+	}
+}
 function decodeEntities(s) {
 	return String(s || '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
 		.replace(/&quot;/g, '"').replace(/&#0?39;/g, "'");
@@ -180,6 +200,7 @@ function videoItem(cfg, site, v) {
 		id: 'v:' + site + ':' + v.id + ':' + encodeURIComponent(v.thumb || ''),
 		title: decodeEntities(v.title),
 		cover: coverUrl(cfg, v.thumb),
+		coverHeaders: coverHeaders(cfg),
 		coverTransform: COVER_TRANSFORM,
 		remarks: remarks.join(' · '),
 		author: (v.actor && v.actor.name) || '',
@@ -221,6 +242,7 @@ async function fillWorkCovers(cfg, site, paramKey, jobs) {
 			try { thumb = await firstWorkThumb(site, paramKey, job.idNum); } catch (e) {}
 			if (thumb) {
 				job.item.cover = coverUrl(cfg, thumb);
+				job.item.coverHeaders = coverHeaders(cfg);
 				job.item.coverTransform = COVER_TRANSFORM;
 			}
 		}));
@@ -282,6 +304,7 @@ async function filmPage(site, page, kind) {
 }
 async function home() {
 	var page = await filmPage(1, 1, 'rec');
+	await diagCover(await fetchConfig(false), page.items);
 	return { categories: categories(), items: page.items };
 }
 async function category(args) {
@@ -299,6 +322,7 @@ async function category(args) {
 				id: 'a:' + site + ':' + x.id + ':' + encodeURIComponent(x.name),
 				title: x.name,
 				cover: coverUrl(cfg, x.image),
+				coverHeaders: coverHeaders(cfg),
 				coverTransform: COVER_TRANSFORM,
 				remarks: x.video_count ? x.video_count + '部' : '',
 				orientation: 'portrait', total: 1
@@ -335,6 +359,7 @@ async function category(args) {
 				id: 't:' + site + ':' + x.id + ':' + encodeURIComponent(x.name),
 				title: x.name,
 				cover: coverUrl(cfg, x.image),
+				coverHeaders: coverHeaders(cfg),
 				coverTransform: COVER_TRANSFORM,
 				remarks: x.video_count ? x.video_count + '部' : '',
 				orientation: 'landscape', total: 1
@@ -394,6 +419,7 @@ async function detail(args) {
 	return {
 		title: decodeEntities(d.title),
 		cover: coverUrl(cfg, d.thumb),
+		coverHeaders: coverHeaders(cfg),
 		coverTransform: COVER_TRANSFORM,
 		desc: desc.join('\n'),
 		author: (d.actor && d.actor.name) || '',
