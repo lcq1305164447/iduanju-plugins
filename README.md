@@ -15,6 +15,7 @@ https://raw.githubusercontent.com/lcq1305164447/iduanju-plugins/main/subscriptio
 ## 插件列表
 
 - **Pornhub**（`pornhub/`，成人插件）：分类、搜索、详情、多清晰度 HLS/MP4 播放。需在片源管理里打开成人内容后显示。
+- **xHamster**（`xhamster/`，成人插件）：分类、搜索、详情与 HLS 播放。需在片源管理里打开成人内容后显示。
 - **INSAV**（`insav/`）、**AVPLE**（`avple/`）、**海角情**（`haijiaolove/`）、**AI淫航**（`aiyinhang/`）、**黄果短剧榜**（`huangguotop/`）、**尤物百科**（`u5book/`）：仓库主人自用的第三方插件镜像，作者信息见各自 `manifest.json`，内容未做修改，仅通过本订阅统一更新。
 
 ## 发新版流程
@@ -22,3 +23,13 @@ https://raw.githubusercontent.com/lcq1305164447/iduanju-plugins/main/subscriptio
 1. 改 `pornhub/main.js`，把 `pornhub/manifest.json` 的 `version` 调大
 2. 跑 `python3 pack.py`（同步 `subscription.json` 里的版本号并重新打包 `pornhub.idjplugin`）
 3. `git add -A && git commit && git push`
+
+## 免责声明
+
+- 本仓库仅为仓库主人个人学习与自用目的而维护，**不对外提供任何服务，不面向公众传播**。
+- 本仓库不存储、不托管、不分发任何视频、图片或其他受版权保护的内容；插件仅为解析公开网页结构的脚本代码，所有内容均来自第三方网站，版权归其各自权利人所有。
+- 插件中涉及的第三方网站名称、商标归其各自所有者所有，本仓库与这些网站无任何隶属、合作或背书关系。
+- 使用者应自行遵守所在国家和地区的法律法规。**未满 18 周岁（或当地法定成年年龄）者请勿使用成人插件。**
+- 因使用本仓库代码造成的任何后果由使用者自行承担，仓库主人不承担任何责任。
+- 如权利人认为本仓库内容侵犯其权益，请通过 GitHub 联系仓库主人，核实后将及时删除相关内容。
+- **请勿将本仓库或订阅地址转发、传播给他人。**如你并非仓库主人本人且偶然看到本仓库，请不要下载或使用其中的内容。
