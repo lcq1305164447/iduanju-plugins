@@ -1,0 +1,42 @@
+{
+ "schema": 1,
+ "id": "com.xiaodi.xhamster",
+ "name": "xHamster",
+ "version": "1.0.0",
+ "author": {
+  "name": "小弟"
+ },
+ "description": "xHamster 视频源：最新/最佳/最多观看/4K 与常用分类、搜索、详情与 HLS 播放",
+ "type": "video",
+ "adult": true,
+ "minAppVersion": "1.6.50",
+ "entry": "main.js",
+ "permissions": {
+  "http": [
+   "xhamster.com",
+   "*.xhamster.com"
+  ],
+  "media": [
+   "*.xhcdn.com",
+   "*.xhpingcdn.com",
+   "xhamster.com",
+   "*.xhamster.com"
+  ],
+  "cloudflare": true
+ },
+ "capabilities": [
+  "home",
+  "category",
+  "search",
+  "detail",
+  "play"
+ ],
+ "update": {
+  "url": "https://raw.githubusercontent.com/lcq1305164447/iduanju-plugins/main/xhamster/manifest.json"
+ },
+ "integrity": {
+  "files": {
+   "main.js": "sha256-STrwlkT8wD64JljHWGKL4B8fy/eMdSeIgdMXHgEETt0="
+  }
+ }
+}

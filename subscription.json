@@ -63,6 +63,15 @@
    "adult": true,
    "version": "1.0.4",
    "description": "尤物百科（u5book.com）：精选推荐轮播、最近上新、推特/onlyfans/糖心vlog/麻豆女神/尤物短剧/尤物混剪/尤物吃瓜/尤物热搜，UP主分组+剧星榜全量UP主、标签分组+筛选找片全量标签，搜索/合集选集/HLS播放，封面压缩至480px JPEG。成人内容，仅限年满18周岁。已适配新镜像 qhieff.cc。"
+  },
+  {
+   "id": "com.xiaodi.xhamster",
+   "name": "xHamster",
+   "manifest": "xhamster/manifest.json",
+   "type": "video",
+   "adult": true,
+   "version": "1.0.0",
+   "description": "xHamster 视频源：最新/最佳/最多观看/4K 与常用分类、搜索、详情与 HLS 播放"
   }
  ]
 }
