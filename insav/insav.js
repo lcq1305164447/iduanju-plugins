@@ -315,18 +315,17 @@ async function filmPage(site, page, kind) {
 	return { items: videoItems(cfg, site, d.data), hasMore: page < (Number(d.last_page) || page) };
 }
 function variantCovers(cfg, items) {
-	// 对照测试：前六张海报各用一种策略，备注加字母标记，截图即可定位哪种能显示。
-	var list = (items || []).filter(function (o) { return o && o.cover; }).slice(0, 6);
+	// 对照测试2：A=外部普通图片 B=http 版 INSAV 海报，其余恢复正常策略。
+	var list = (items || []).filter(function (o) { return o && o.cover; }).slice(0, 2);
 	list.forEach(function (it, i) {
-		var raw = it.cover.replace(/\.txt$/, '');
-		if (i === 1) { delete it.coverHeaders; }
-		if (i === 2) { it.cover = raw; delete it.coverTransform; delete it.coverHeaders; }
-		if (i === 3) { it.coverTransform = { type: 'xor', key: 'x', maxBytes: 0, dataUrl: true }; delete it.coverHeaders; }
-		if (i === 4) { it.cover = it.cover + '?x=.jpg'; }
-		if (i === 5) { it.coverHeaders = { Referer: cfg.api }; }
-		it.remarks = '[' + 'ABCDEF'[i] + '] ' + (it.remarks || '');
+		if (i === 0) {
+			it.cover = 'https://ei.phncdn.com/videos/201709/25/134312451/original/(m=eafTGgaaaa)(mh=aFFbPJxOXXkOEOS4)7.jpg';
+			delete it.coverTransform; delete it.coverHeaders;
+		}
+		if (i === 1) { it.cover = it.cover.replace(/^https:/, 'http:'); }
+		it.remarks = '[' + 'AB'[i] + '] ' + (it.remarks || '');
 	});
-	host.log('insav-cover', 'variants A=current B=noHeaders C=rawNoTransform D=xor0NoHeaders E=queryJpg F=refererOnly');
+	host.log('insav-cover', 'variants2 A=externalJpg B=httpTxt');
 }
 async function home() {
 	var page = await filmPage(1, 1, 'rec');

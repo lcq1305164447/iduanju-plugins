@@ -16,8 +16,8 @@
    "manifest": "insav/manifest.json",
    "type": "video",
    "adult": true,
-   "version": "1.1.13",
-   "description": "INSAV 1.1.13: 海报对照测试（首页前六张标记 A-F）。"
+   "version": "1.1.14",
+   "description": "INSAV 1.1.14: 海报对照测试2（A 外部图片 B http 海报）。"
   },
   {
    "id": "com.avple.videosource",

@@ -2,11 +2,11 @@
  "schema": 1,
  "id": "com.idj.insav.auto",
  "name": "INSAV",
- "version": "1.1.13",
+ "version": "1.1.14",
  "author": {
   "name": "大佬666"
  },
- "description": "INSAV 1.1.13: 海报对照测试（首页前六张标记 A-F）。",
+ "description": "INSAV 1.1.14: 海报对照测试2（A 外部图片 B http 海报）。",
  "type": "video",
  "adult": true,
  "language": [
@@ -20,14 +20,16 @@
    "*.nndk68.com",
    "yik.yanyunhome.com",
    "ut.lnh7.com",
-   "profound-pothos-f8c55d.netlify.app"
+   "profound-pothos-f8c55d.netlify.app",
+   "*.phncdn.com"
   ],
   "media": [
    "nndk68.com",
    "*.nndk68.com",
    "yik.yanyunhome.com",
    "ut.lnh7.com",
-   "profound-pothos-f8c55d.netlify.app"
+   "profound-pothos-f8c55d.netlify.app",
+   "*.phncdn.com"
   ],
   "cloudflare": false,
   "storage": false,
@@ -43,7 +45,7 @@
  ],
  "integrity": {
   "files": {
-   "insav.js": "sha256-VF63tp1zZkJ2z42pPIDTA4MkyeyR9Fy7J1IbRVfQLRc="
+   "insav.js": "sha256-cdXq4RVztFdrGFwNPGGr6Ix0r2vzWJM8mkvh5077GEg="
   }
  }
 }
