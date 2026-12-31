@@ -2,11 +2,11 @@
  "schema": 1,
  "id": "com.idj.insav.auto",
  "name": "INSAV",
- "version": "1.1.16",
+ "version": "1.1.17",
  "author": {
   "name": "大佬666"
  },
- "description": "INSAV 1.1.16: DMM 海报正式版，清理诊断代码。",
+ "description": "INSAV 1.1.17: 官方版已修复海报解码，切回 INSAV 原海报。",
  "type": "video",
  "adult": true,
  "language": [
@@ -20,16 +20,14 @@
    "*.nndk68.com",
    "yik.yanyunhome.com",
    "ut.lnh7.com",
-   "profound-pothos-f8c55d.netlify.app",
-   "pics.dmm.co.jp"
+   "profound-pothos-f8c55d.netlify.app"
   ],
   "media": [
    "nndk68.com",
    "*.nndk68.com",
    "yik.yanyunhome.com",
    "ut.lnh7.com",
-   "profound-pothos-f8c55d.netlify.app",
-   "pics.dmm.co.jp"
+   "profound-pothos-f8c55d.netlify.app"
   ],
   "cloudflare": false,
   "storage": false,
@@ -45,7 +43,7 @@
  ],
  "integrity": {
   "files": {
-   "insav.js": "sha256-ZdZetrkcpIwYRtaowiQ/E4LgpvSXsiS1nrC6BRERPIU="
+   "insav.js": "sha256-wcn7R/+KDIBKmFfHd+qjRKEkq6XNn1ETIB+Fev0ho1s="
   }
  }
 }

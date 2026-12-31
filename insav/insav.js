@@ -165,15 +165,6 @@ function coverUrl(cfg, thumb) {
 // 分支里做 dataUrl 解码，maxBytes:0 表示不做 xor、只解 data URL。
 var COVER_TRANSFORM = { type: 'xor', key: '\u0000', maxBytes: 1, dataUrl: true }; // 零字节异或=不改内容，只借 dataUrl 解包；避免 maxBytes:0 被宿主当无效参数
 function coverHeaders(cfg) { return { Referer: cfg.api, 'User-Agent': UA }; }
-// 二开版 App 解不了 INSAV 的 data URL 文本海报；有番号时改用 DMM 普通图片海报。
-function dmmCover(mash) {
-	var m = /^([A-Za-z]{2,6})-?(\d{2,5})$/.exec(String(mash || '').trim());
-	if (!m) return '';
-	var num = m[2];
-	while (num.length < 5) num = '0' + num;
-	var cid = m[1].toLowerCase() + num;
-	return 'https://pics.dmm.co.jp/digital/video/' + cid + '/' + cid + 'pl.jpg';
-}
 function decodeEntities(s) {
 	return String(s || '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
 		.replace(/&quot;/g, '"').replace(/&#0?39;/g, "'");
@@ -186,18 +177,17 @@ function videoItem(cfg, site, v) {
 	if (Number(v.private) === 2) remarks.push('会员');
 	else if (Number(v.private) === 0) remarks.push('免费');
 	if (v.play) remarks.push(v.play + '播放');
-	var dc = dmmCover(v.mash);
-	var item = {
+	return {
 		id: 'v:' + site + ':' + v.id + ':' + encodeURIComponent(v.thumb || ''),
 		title: decodeEntities(v.title),
-		cover: dc || coverUrl(cfg, v.thumb),
+		cover: coverUrl(cfg, v.thumb),
+		coverHeaders: coverHeaders(cfg),
+		coverTransform: COVER_TRANSFORM,
 		remarks: remarks.join(' · '),
 		author: (v.actor && v.actor.name) || '',
 		orientation: 'landscape',
 		total: 1
 	};
-	if (!dc) { item.coverHeaders = coverHeaders(cfg); item.coverTransform = COVER_TRANSFORM; }
-	return item;
 }
 function videoItems(cfg, site, list) {
 	var seen = {}, out = [];
@@ -408,9 +398,9 @@ async function detail(args) {
 	if (d.description) desc.push(d.description);
 	return {
 		title: decodeEntities(d.title),
-		cover: dmmCover(d.mash) || coverUrl(cfg, d.thumb),
-		coverHeaders: dmmCover(d.mash) ? undefined : coverHeaders(cfg),
-		coverTransform: dmmCover(d.mash) ? undefined : COVER_TRANSFORM,
+		cover: coverUrl(cfg, d.thumb),
+		coverHeaders: coverHeaders(cfg),
+		coverTransform: COVER_TRANSFORM,
 		desc: desc.join('\n'),
 		author: (d.actor && d.actor.name) || '',
 		tags: (d.tags || []).map(function (t) { return t && t.name; }).filter(Boolean),
