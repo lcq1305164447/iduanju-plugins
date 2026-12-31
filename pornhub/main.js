@@ -140,8 +140,6 @@ function checkBlocked(html) {
   }
 }
 
-let coverDiag = null;
-let coverDiagDone = false;
 /** 解析列表页卡片：每张卡是一个 li.pcVideoListItem。 */
 function parseList(html) {
   const items = [];
@@ -189,10 +187,6 @@ function parseList(html) {
     if (durationMatch) remarksParts.push(durationMatch[1]);
     if (viewsMatch) remarksParts.push(clean(viewsMatch[1]) + ' 次观看');
 
-    if (!coverDiag) coverDiag = [];
-    if (coverDiag.length < 6) {
-      coverDiag.push('src=' + (coverCandidates[0] || '-') + ' thumb=' + (coverCandidates[1] || '-') + ' chosen=' + (cover || '-'));
-    }
     seen[viewkey] = 1;
     const item = { id: viewkey, title: title, remarks: remarksParts.join(' · ') };
     if (cover) {
@@ -385,19 +379,6 @@ export default {
     try {
       const html = await getPage('/video');
       const items = parseList(html).slice(0, 60);
-      if (!coverDiagDone && host.log) {
-        coverDiagDone = true;
-        (coverDiag || []).forEach(function (line) { host.log('ph-cover ' + line); });
-        for (let i = 0; i < Math.min(3, items.length); i++) {
-          if (!items[i].cover) continue;
-          try {
-            const r = await host.http.get(items[i].cover, { responseType: 'text', timeout: 8000, headers: COVER_HEADERS });
-            host.log('ph-cover fetch' + i + ' status=' + (r && r.status) + ' len=' + (r && typeof r.body === 'string' ? r.body.length : -1));
-          } catch (e2) {
-            host.log('ph-cover fetch' + i + ' error ' + String((e2 && e2.code) || e2));
-          }
-        }
-      }
       return { categories: categories, items: items };
     } catch (e) {
       // 首页列表拉不到时仍给出分类，让用户进分类页重试并看到具体错误。

@@ -174,37 +174,6 @@ function dmmCover(mash) {
 	var cid = m[1].toLowerCase() + num;
 	return 'https://pics.dmm.co.jp/digital/video/' + cid + '/' + cid + 'pl.jpg';
 }
-var coverDiagDone = false;
-async function diagCover(cfg, items) {
-	if (coverDiagDone) return;
-	var first = (items || []).filter(function (o) { return o && o.cover; })[0];
-	if (!first) return;
-	coverDiagDone = true;
-	try {
-		host.log('insav-cover', 'api=' + cfg.api + ' img=' + cfg.img + ' cover=' + first.cover);
-		var r = await host.http.request({ url: first.cover, method: 'GET', responseType: 'text', timeout: 8000, headers: coverHeaders(cfg) });
-		var body = r && typeof r.body === 'string' ? r.body : '';
-		host.log('insav-cover', 'txt status=' + (r && r.status) + ' len=' + body.length + ' head=' + JSON.stringify(body.slice(0, 60)));
-		var raw = first.cover.replace(/\.txt$/, '');
-		var path = raw.replace(/^https?:\/\/[^/]+/, '');
-		var candidates = [['raw', raw], ['playhost', PLAY_HOST + path], ['apihost', cfg.api.replace(/\/$/, '') + path]];
-		try {
-			var rd = await host.http.request({ url: first.cover, method: 'GET', responseType: 'text', timeout: 8000, headers: coverHeaders(cfg), direct: true });
-			host.log('insav-cover', 'direct status=' + (rd && rd.status) + ' len=' + (rd && typeof rd.body === 'string' ? rd.body.length : -1));
-		} catch (ed) { host.log('insav-cover', 'direct error ' + String((ed && ed.code) || ed)); }
-		for (var ci = 0; ci < candidates.length; ci++) {
-			try {
-				var r2 = await host.http.request({ url: candidates[ci][1], method: 'GET', responseType: 'text', timeout: 8000, headers: coverHeaders(cfg) });
-				var body2 = r2 && typeof r2.body === 'string' ? r2.body : '';
-				host.log('insav-cover', candidates[ci][0] + ' status=' + (r2 && r2.status) + ' len=' + body2.length + ' head=' + JSON.stringify(body2.slice(0, 60)));
-			} catch (e2) {
-				host.log('insav-cover', candidates[ci][0] + ' error ' + String((e2 && e2.code) || e2));
-			}
-		}
-	} catch (e) {
-		try { host.log('insav-cover', 'diag error ' + String((e && e.code) || e)); } catch (_) {}
-	}
-}
 function decodeEntities(s) {
 	return String(s || '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
 		.replace(/&quot;/g, '"').replace(/&#0?39;/g, "'");
@@ -326,7 +295,6 @@ async function filmPage(site, page, kind) {
 }
 async function home() {
 	var page = await filmPage(1, 1, 'rec');
-	await diagCover(await fetchConfig(false), page.items);
 	return { categories: categories(), items: page.items };
 }
 async function category(args) {
