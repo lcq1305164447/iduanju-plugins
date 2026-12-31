@@ -2,11 +2,11 @@
  "schema": 1,
  "id": "com.idj.insav.auto",
  "name": "INSAV",
- "version": "1.1.9",
+ "version": "1.1.10",
  "author": {
   "name": "大佬666"
  },
- "description": "INSAV 1.1.9: 海报请求带 Referer/UA，并写入封面诊断日志（insav-cover）定位无海报原因。",
+ "description": "INSAV 1.1.10: 海报诊断扩展（备用图片域名探测），日志 insav-cover。",
  "type": "video",
  "adult": true,
  "language": [
@@ -43,7 +43,7 @@
  ],
  "integrity": {
   "files": {
-   "insav.js": "sha256-UX3DvgFJxhYZ1q3FUFiugu1GbP07e1KDCkCqVLWsdNY="
+   "insav.js": "sha256-tFNe8Xxa/mcmFWpM2G+/hTHxPEzwgCNSY0LeFrZ6I9s="
   }
  }
 }
