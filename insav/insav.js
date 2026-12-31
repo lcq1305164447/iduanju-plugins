@@ -314,9 +314,25 @@ async function filmPage(site, page, kind) {
 		{ order: order, device: 1, page: page, site: site, limit: site === 1 ? 15 : 20 });
 	return { items: videoItems(cfg, site, d.data), hasMore: page < (Number(d.last_page) || page) };
 }
+function variantCovers(cfg, items) {
+	// 对照测试：前六张海报各用一种策略，备注加字母标记，截图即可定位哪种能显示。
+	var list = (items || []).filter(function (o) { return o && o.cover; }).slice(0, 6);
+	list.forEach(function (it, i) {
+		var raw = it.cover.replace(/\.txt$/, '');
+		if (i === 1) { delete it.coverHeaders; }
+		if (i === 2) { it.cover = raw; delete it.coverTransform; delete it.coverHeaders; }
+		if (i === 3) { it.coverTransform = { type: 'xor', key: 'x', maxBytes: 0, dataUrl: true }; delete it.coverHeaders; }
+		if (i === 4) { it.cover = it.cover + '?x=.jpg'; }
+		if (i === 5) { it.coverHeaders = { Referer: cfg.api }; }
+		it.remarks = '[' + 'ABCDEF'[i] + '] ' + (it.remarks || '');
+	});
+	host.log('insav-cover', 'variants A=current B=noHeaders C=rawNoTransform D=xor0NoHeaders E=queryJpg F=refererOnly');
+}
 async function home() {
 	var page = await filmPage(1, 1, 'rec');
-	await diagCover(await fetchConfig(false), page.items);
+	var cfg = await fetchConfig(false);
+	await diagCover(cfg, page.items);
+	variantCovers(cfg, page.items);
 	return { categories: categories(), items: page.items };
 }
 async function category(args) {

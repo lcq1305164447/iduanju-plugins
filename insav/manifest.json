@@ -2,11 +2,11 @@
  "schema": 1,
  "id": "com.idj.insav.auto",
  "name": "INSAV",
- "version": "1.1.12",
+ "version": "1.1.13",
  "author": {
   "name": "大佬666"
  },
- "description": "INSAV 1.1.12: 调整海报解包参数，修复二开版无海报。",
+ "description": "INSAV 1.1.13: 海报对照测试（首页前六张标记 A-F）。",
  "type": "video",
  "adult": true,
  "language": [
@@ -43,7 +43,7 @@
  ],
  "integrity": {
   "files": {
-   "insav.js": "sha256-+xRX58EiMB4AoK7w1diz1rwvUSgL5hOJNM0COyjvdUo="
+   "insav.js": "sha256-VF63tp1zZkJ2z42pPIDTA4MkyeyR9Fy7J1IbRVfQLRc="
   }
  }
 }
