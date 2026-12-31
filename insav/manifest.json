@@ -2,11 +2,11 @@
  "schema": 1,
  "id": "com.idj.insav.auto",
  "name": "INSAV",
- "version": "1.1.14",
+ "version": "1.1.15",
  "author": {
   "name": "大佬666"
  },
- "description": "INSAV 1.1.14: 海报对照测试2（A 外部图片 B http 海报）。",
+ "description": "INSAV 1.1.15: 有番号时改用 DMM 海报图，修复二开版无海报。",
  "type": "video",
  "adult": true,
  "language": [
@@ -21,7 +21,7 @@
    "yik.yanyunhome.com",
    "ut.lnh7.com",
    "profound-pothos-f8c55d.netlify.app",
-   "*.phncdn.com"
+   "pics.dmm.co.jp"
   ],
   "media": [
    "nndk68.com",
@@ -29,7 +29,7 @@
    "yik.yanyunhome.com",
    "ut.lnh7.com",
    "profound-pothos-f8c55d.netlify.app",
-   "*.phncdn.com"
+   "pics.dmm.co.jp"
   ],
   "cloudflare": false,
   "storage": false,
@@ -45,7 +45,7 @@
  ],
  "integrity": {
   "files": {
-   "insav.js": "sha256-cdXq4RVztFdrGFwNPGGr6Ix0r2vzWJM8mkvh5077GEg="
+   "insav.js": "sha256-LGyjkvRJsjjtN98PgjdUq6ke8S/dS75zBGmIEqMSr6w="
   }
  }
 }
