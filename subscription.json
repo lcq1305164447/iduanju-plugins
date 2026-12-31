@@ -43,8 +43,8 @@
    "manifest": "aiyinhang/manifest.json",
    "type": "shortdrama",
    "adult": true,
-   "version": "1.0.0",
-   "description": "AI淫航（aiyinhangko.buzz）：精选推荐轮播、最近上新、AI成人短剧、AI成人漫剧、AI换脸、AI魔改、热播榜，搜索/选集/HLS 播放，封面高清原图。成人内容，仅限年满 18 周岁。主站打不开时在设置里换备用域名。"
+   "version": "1.0.1",
+   "description": "AI淫航：主站打不开时自动轮换备用域名。成人内容，仅限年满 18 周岁。"
   },
   {
    "id": "com.huangjunjie.huangguotop",

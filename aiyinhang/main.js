@@ -27,22 +27,35 @@ function siteHost() {
   h = String(h).trim().toLowerCase().replace(/^https?:\/\//, '').replace(/\/.*$/, '');
   return HOSTS.indexOf(h) >= 0 ? h : HOSTS[0];
 }
-function base() { return 'https://' + siteHost(); }
+let currentHost = '';
+function base() { return 'https://' + (currentHost || siteHost()); }
 function headers(extra) {
   const h = { 'User-Agent': UA, 'Accept-Language': 'zh-CN,zh;q=0.9', Referer: base() + '/home/' };
   if (extra) for (const k in extra) h[k] = extra[k];
   return h;
 }
 async function getText(url, referer) {
-  const res = await host.http.request({
-    method: 'GET', url,
-    headers: headers(referer ? { Referer: referer } : null),
-    timeout: 20000,
-  });
-  if (!res || res.status !== 200) {
-    throw host.error('E_HTTP', '站点返回 HTTP ' + (res ? res.status : '无响应') + '，稍后再试或在插件设置里换备用域名');
+  // 主站挂了自动轮换备用域名，哪个通就记住哪个
+  const start = siteHost();
+  const order = [start].concat(HOSTS.filter(function (h) { return h !== start; }));
+  let lastStatus = '无响应';
+  for (let i = 0; i < order.length; i++) {
+    const h = order[i];
+    const u = url.replace(/^https:\/\/[^/]+/, 'https://' + h);
+    try {
+      const res = await host.http.request({
+        method: 'GET', url: u,
+        headers: headers({ Referer: 'https://' + h + '/home/' }),
+        timeout: 15000, cloudflare: 'auto',
+      });
+      if (res && res.status === 200 && res.body) {
+        currentHost = h;
+        return String(res.body || '');
+      }
+      lastStatus = res ? res.status : '无响应';
+    } catch (e) { lastStatus = (e && e.message) || '网络错误'; }
   }
-  return String(res.body || '');
+  throw host.error('E_HTTP', '四个域名都打不开（最后状态 ' + lastStatus + '），站点可能暂时挂了，稍后再试');
 }
 function decodeEntities(s) {
   return String(s || '')
