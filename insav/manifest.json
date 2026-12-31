@@ -2,11 +2,11 @@
  "schema": 1,
  "id": "com.idj.insav.auto",
  "name": "INSAV",
- "version": "1.1.7",
+ "version": "1.1.8",
  "author": {
   "name": "大佬666"
  },
- "description": "INSAV 1.1.7: bounded cover decoding; playback path preserved.",
+ "description": "INSAV 1.1.8: 修复安卓海报全白（移除把封面换成 data: URL 的 normalizePosters，恢复 coverTransform 宿主解码）；播放路径不变。",
  "type": "video",
  "adult": true,
  "language": [
@@ -43,7 +43,7 @@
  ],
  "integrity": {
   "files": {
-   "insav.js": "sha256-yL3jxPu+VeT8CyRn5yOGBtNeQXD85fTv4uvb0Eq67zs="
+   "insav.js": "sha256-N+iuYSMVzm7ihhZ7zuNdKmSe2spbJTtJ8mYU1yYIm4c="
   }
  }
 }

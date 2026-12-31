@@ -10,6 +10,8 @@
  * 响应：{data: base64密文, suffix}，IV = 'RWf23muavY' + suffix 解密。
  * 封面：图片域名 + thumb + '.txt'（内容为 data:image/jpeg;base64 文本），
  *       必须带 coverTransform 让宿主走 dataUrl 解码，否则文本字节解不出图。
+ *       注意：不要在插件里把封面换成 data: URL——安卓宿主只接受 http(s) 封面地址，
+ *       data: 会被直接丢弃导致海报全白（1.1.7 的 normalizePosters 就是这么坏的，1.1.8 已移除）。
  * 播放：thumb 目录 + /hls/1/index.m3u8，wsSecret 签名。
  * 手填 token 版：设置里粘 token 即可
  *             （实测 token_insav 实际未被使用，接口不带 token 也能拉，
@@ -27,52 +29,6 @@ var WS_KEY = 'FoEDb2QIeVvUOyTlBJ9NMDYgJFNZ30';
 var PLAY_HOST = 'https://ut.lnh7.com';
 var DEFAULT_API = 'https://nndk68.com/';
 var DEFAULT_IMG = 'https://yik.yanyunhome.com/';
-// Keep the existing native image transport: the Win32 core decodes it correctly.
-// Corrupt upstream responses must not be rewritten into invalid data URLs.
-var INSAV_IMAGE_SLOTS = [Promise.resolve(), Promise.resolve()];
-async function normalizePosters(result) {
-	if (!result) return result;
-	var seen = [], cells = [];
-	(result.items || []).forEach(function (o) { if (o && typeof o.cover === 'string' && o.cover) cells.push({ object: o, url: o.cover }); });
-	if (typeof result.cover === 'string' && result.cover) cells.push({ object: result, url: result.cover });
-	cells.forEach(function (c) { c.index = seen.indexOf(c.url); if (c.index < 0) { c.index = seen.length; seen.push(c.url); } });
-	var todo = seen.slice(0, 54);
-	var indices = todo.map(function (u, i) { return u.indexOf('data:image/') === 0 ? -1 : i; }).filter(function (i) { return i >= 0; });
-	var start = typeof performance !== 'undefined' && typeof performance.now === 'function' ? Math.floor(performance.now() / 250) % 2 : 0;
-	await Promise.all([0, 1].slice(0, Math.min(2, indices.length)).map(async function (n) {
-		for (var k = n; k < indices.length; k += 2) {
-			var i = indices[k], u = todo[i], slot = (start + n) % 2;
-			var job = INSAV_IMAGE_SLOTS[slot].then(async function () {
-				try {
-					var r = await host.http.request({ url: u, method: 'GET', responseType: 'text', timeout: 12000 });
-					if (!r || r.status < 200 || r.status >= 300 || typeof r.body !== 'string') return '';
-					var s = r.body.trim().replace(/^"(.*)"$/, '$1').replace(/\s+/g, '');
-					var m = /^data:image\/(jpeg|png|gif|webp);base64,([A-Za-z0-9+/]+={0,2})$/.exec(s);
-					if (m) return 'data:image/' + m[1] + ';base64,' + m[2];
-					try { var q = JSON.parse(r.body); if (q && typeof q.data === 'string') { var t = q.data.trim(); if (/^data:image\/(jpeg|png|gif|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(t)) return t; } } catch (_) {}
-					if (/^[A-Za-z0-9+/]+={0,2}$/.test(s) && s.length > 16 && typeof host.codec !== 'undefined' && host.codec && typeof host.codec.base64Decode === 'function') {
-						var h = await host.codec.base64Decode(s, { to: 'hex' });
-						if (/^(ffd8ff|89504e470d0a1a0a|474946383|52494646)/i.test(h)) return 'data:image/' + (h.slice(0, 6) === 'ffd8ff' ? 'jpeg' : h.slice(0, 8) === '89504e47' ? 'png' : h.slice(0, 6) === '474946' ? 'gif' : 'webp') + ';base64,' + s;
-					}
-				} catch (e) { try { host.log('cover', String((e && e.code) || e)); } catch (_) {} }
-				return '';
-			});
-			INSAV_IMAGE_SLOTS[slot] = job.then(function () {}, function () {});
-			todo[i] = await job;
-		}
-	}));
-	var limit = Math.min(todo.length, 54);
-	cells.forEach(function (c) { if (c.index >= limit) return; var u = todo[c.index]; if (!u) return; c.object.cover = u; if ('coverTransform' in c.object) c.object.coverTransform = null; });
-	return result;
-}
-async function __withPosterBurst(route, args) {
-	var result = await route(args);
-	return result && Array.isArray(result.items) ? await normalizePosters(result) : result;
-}
-
-var COVER_HOSTS = ['yik.yanyunhome.com'];
-function posterUrl(cfg, thumb) { return coverUrl(cfg, thumb); }
-
 function fail(code, message) {
 	if (typeof host !== 'undefined' && host && typeof host.error === 'function') throw host.error(code, message);
 	throw new Error((code ? code + ': ' : '') + message);
@@ -326,7 +282,7 @@ async function filmPage(site, page, kind) {
 }
 async function home() {
 	var page = await filmPage(1, 1, 'rec');
-	return await normalizePosters({ categories: categories(), items: page.items });
+	return { categories: categories(), items: page.items };
 }
 async function category(args) {
 	var id = String((args && args.id) || 'rec:1');
@@ -388,7 +344,7 @@ async function category(args) {
 	} else {
 		r = await filmPage(site, page, kind === 'film' ? 'rec' : kind);
 	}
-	return await normalizePosters({ items: r.items, page: page, hasMore: r.hasMore });
+	return { items: r.items, page: page, hasMore: r.hasMore };
 }
 async function search(args) {
 	var keyword = String((args && args.keyword) || '').trim();
@@ -407,7 +363,7 @@ async function search(args) {
 		items = items.concat(videoItems(cfg, r.site, r.d.data));
 		if (page < (Number(r.d.last_page) || page)) hasMore = true;
 	});
-	return await normalizePosters({ items: items, page: page, hasMore: hasMore });
+	return { items: items, page: page, hasMore: hasMore };
 }
 async function worksList(kind, site, idNum, name) {
 	var cfg = await fetchConfig(false);
@@ -416,7 +372,7 @@ async function worksList(kind, site, idNum, name) {
 	else if (kind === 'm') params.publisher_id = idNum;
 	else params.tag_id = idNum;
 	var d = await api(site, 'api/video/lists', params);
-	return await normalizePosters({ title: name, mode: 'list', items: videoItems(cfg, site, d.data) });
+	return { title: name, mode: 'list', items: videoItems(cfg, site, d.data) };
 }
 async function detail(args) {
 	var id = String((args && args.id) || '').trim();
@@ -475,4 +431,4 @@ async function play(args) {
 		expiresAt: Date.now() + 7000 * 1000
 	};
 }
-export default { home: function (args) { return __withPosterBurst(home, args); }, category: function (args) { return __withPosterBurst(category, args); }, search: function (args) { return __withPosterBurst(search, args); }, detail: detail, play: play };
+export default { home: home, category: category, search: search, detail: detail, play: play };

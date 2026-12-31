@@ -16,8 +16,8 @@
    "manifest": "insav/manifest.json",
    "type": "video",
    "adult": true,
-   "version": "1.1.7",
-   "description": "INSAV 1.1.7: bounded cover decoding; playback path preserved."
+   "version": "1.1.8",
+   "description": "INSAV 1.1.8: 修复安卓海报全白（移除把封面换成 data: URL 的 normalizePosters，恢复 coverTransform 宿主解码）；播放路径不变。"
   },
   {
    "id": "com.avple.videosource",
