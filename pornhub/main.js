@@ -176,8 +176,8 @@ function parseList(html) {
     let cover = '';
     for (let c = 0; c < coverCandidates.length; c++) {
       const candidate = absUrl(coverCandidates[c]);
-      if (candidate && mediaAllowed(candidate) && !/blank|placeholder/i.test(candidate) &&
-          /\.(?:jpe?g|png|webp)(?:[?#]|$)/i.test(candidate)) {
+      // 新版海报走 pix-cdn77.phncdn.com 的 /plain/ 地址，没有图片扩展名，不能按扩展名过滤。
+      if (candidate && mediaAllowed(candidate) && !/blank|placeholder/i.test(candidate)) {
         cover = candidate;
         break;
       }

@@ -163,7 +163,7 @@ function coverUrl(cfg, thumb) {
 }
 // .txt 里是 data:image/jpeg;base64 文本，不是图片字节；宿主只在 xor transform
 // 分支里做 dataUrl 解码，maxBytes:0 表示不做 xor、只解 data URL。
-var COVER_TRANSFORM = { type: 'xor', key: 'x', maxBytes: 0, dataUrl: true };
+var COVER_TRANSFORM = { type: 'xor', key: '\u0000', maxBytes: 1, dataUrl: true }; // 零字节异或=不改内容，只借 dataUrl 解包；避免 maxBytes:0 被宿主当无效参数
 function coverHeaders(cfg) { return { Referer: cfg.api, 'User-Agent': UA }; }
 var coverDiagDone = false;
 async function diagCover(cfg, items) {
