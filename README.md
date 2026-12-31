@@ -15,6 +15,7 @@ https://raw.githubusercontent.com/lcq1305164447/iduanju-plugins/main/subscriptio
 ## 插件列表
 
 - **Pornhub**（`pornhub/`，成人插件）：分类、搜索、详情、多清晰度 HLS/MP4 播放。需在片源管理里打开成人内容后显示。
+- **INSAV**（`insav/`）、**AVPLE**（`avple/`）、**海角情**（`haijiaolove/`）、**AI淫航**（`aiyinhang/`）、**黄果短剧榜**（`huangguotop/`）、**尤物百科**（`u5book/`）：仓库主人自用的第三方插件镜像，作者信息见各自 `manifest.json`，内容未做修改，仅通过本订阅统一更新。
 
 ## 发新版流程
 

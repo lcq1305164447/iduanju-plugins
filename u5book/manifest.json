@@ -1,0 +1,60 @@
+{
+ "adult": true,
+ "author": {
+  "name": "黄俊杰"
+ },
+ "capabilities": [
+  "home",
+  "category",
+  "search",
+  "detail",
+  "play",
+  "peopleRank",
+  "person",
+  "filterPanel"
+ ],
+ "description": "尤物百科（u5book.com）：精选推荐轮播、最近上新、推特/onlyfans/糖心vlog/麻豆女神/尤物短剧/尤物混剪/尤物吃瓜/尤物热搜，UP主分组+剧星榜全量UP主、标签分组+筛选找片全量标签，搜索/合集选集/HLS播放，封面压缩至480px JPEG。成人内容，仅限年满18周岁。已适配新镜像 qhieff.cc。",
+ "entry": "main.js",
+ "id": "com.huangjunjie.u5book",
+ "integrity": {
+  "files": {
+   "main.js": "sha256-rTorTJU5Yu7RQQgc/u1I8X1jEw5zqSTjeAcvcBfZpAI="
+  }
+ },
+ "minAppVersion": "1.0.0",
+ "name": "尤物百科",
+ "permissions": {
+  "http": [
+   "*.qhieff.cc",
+   "*.cloudfront.net",
+   "u5book.com",
+   "images.weserv.nl"
+  ],
+  "media": [
+   "*.qhieff.cc",
+   "*.cloudfront.net",
+   "u5book.com",
+   "images.weserv.nl"
+  ],
+  "storage": true
+ },
+ "schema": 1,
+ "settings": [
+  {
+   "default": "abandon.qhieff.cc",
+   "key": "host",
+   "name": "站点域名（主线路打不开换备用线路）",
+   "options": [
+    "abandon.qhieff.cc",
+    "d3himqbk1hw6ua.cloudfront.net",
+    "apple.qhieff.cc",
+    "ability.qhieff.cc",
+    "above.qhieff.cc",
+    "u5book.com"
+   ],
+   "type": "select"
+  }
+ ],
+ "type": "video",
+ "version": "1.0.4"
+}

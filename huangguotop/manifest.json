@@ -1,0 +1,54 @@
+{
+ "adult": true,
+ "author": {
+  "name": "黄俊杰"
+ },
+ "capabilities": [
+  "home",
+  "category",
+  "search",
+  "detail",
+  "play"
+ ],
+ "description": "黄果短剧榜（huangguotop.com）：精选推荐轮播、最近上新、AI短剧、AI漫剧、黄果榜单与11个专题，搜索/选集/HLS播放，封面高清原图。成人内容，仅限年满18周岁。主站打不开时在设置里换备用域名。",
+ "entry": "main.js",
+ "id": "com.huangjunjie.huangguotop",
+ "minAppVersion": "1.0.0",
+ "name": "黄果短剧榜",
+ "permissions": {
+  "http": [
+   "huangguotop.com",
+   "*.huangguotop.com",
+   "*.lnkeolkndzz.cc"
+  ],
+  "media": [
+   "huangguotop.com",
+   "*.huangguotop.com",
+   "*.lnkeolkndzz.cc",
+   "*.efzstic.cn",
+   "*.bustvg.cn"
+  ]
+ },
+ "schema": 1,
+ "settings": [
+  {
+   "default": "huangguotop.com",
+   "key": "host",
+   "name": "站点域名（主站打不开换备用线路）",
+   "options": [
+    "huangguotop.com",
+    "hgw3q.lnkeolkndzz.cc",
+    "lzrt.lnkeolkndzz.cc",
+    "xuza.lnkeolkndzz.cc"
+   ],
+   "type": "select"
+  }
+ ],
+ "type": "shortdrama",
+ "version": "1.0.0",
+ "integrity": {
+  "files": {
+   "main.js": "sha256-FmBhtX2Ze+f9XifRDyLqJKUcoOyALYc5A0Z9TIIO9g4="
+  }
+ }
+}

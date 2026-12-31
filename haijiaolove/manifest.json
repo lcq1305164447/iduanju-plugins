@@ -1,0 +1,47 @@
+{
+ "schema": 1,
+ "compat": "idj1",
+ "id": "com.haijiaolove.idj",
+ "name": "海角情",
+ "version": "1.1.5",
+ "author": {
+  "name": "小码酱"
+ },
+ "type": "video",
+ "adult": true,
+ "minAppVersion": "1.0.34",
+ "entry": "main.js",
+ "description": "海角情（haijiaolove.xyz）插件：最新/海角母子/父女/姐弟/嫂子/人妻/原创/合集/短剧/视频 分类，列表、搜索与联想、详情分集；abyssplayer 解密输出 720p/1080p 直链，peeplayer 走 native.m3u8 标准 HLS 播放",
+ "capabilities": [
+  "home",
+  "category",
+  "search",
+  "suggestions",
+  "detail",
+  "play"
+ ],
+ "permissions": {
+  "http": [
+   "www.haijiaolove.xyz",
+   "player.abyssplayer.com",
+   "*.sssrr.org",
+   "peeplayer.com"
+  ],
+  "media": [
+   "*.sssrr.org",
+   "img.haijiaoluv.top",
+   "www.haijiaolove.xyz",
+   "peeplayer.com",
+   "*.peeplayer.com",
+   "*.xtremestream.xyz"
+  ],
+  "cloudflare": false,
+  "storage": false,
+  "login": false
+ },
+ "integrity": {
+  "files": {
+   "main.js": "sha256-enddFFZuMBo+T2Ov4P8SqK/IP1lqKitv70JbQFAng0U="
+  }
+ }
+}

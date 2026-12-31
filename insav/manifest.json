@@ -1,0 +1,49 @@
+{
+ "schema": 1,
+ "id": "com.idj.insav.auto",
+ "name": "INSAV",
+ "version": "1.1.7",
+ "author": {
+  "name": "大佬666"
+ },
+ "description": "INSAV 1.1.7: bounded cover decoding; playback path preserved.",
+ "type": "video",
+ "adult": true,
+ "language": [
+  "zh"
+ ],
+ "minAppVersion": "1.5",
+ "entry": "insav.js",
+ "permissions": {
+  "http": [
+   "nndk68.com",
+   "*.nndk68.com",
+   "yik.yanyunhome.com",
+   "ut.lnh7.com",
+   "profound-pothos-f8c55d.netlify.app"
+  ],
+  "media": [
+   "nndk68.com",
+   "*.nndk68.com",
+   "yik.yanyunhome.com",
+   "ut.lnh7.com",
+   "profound-pothos-f8c55d.netlify.app"
+  ],
+  "cloudflare": false,
+  "storage": false,
+  "login": false,
+  "ipEndpoints": []
+ },
+ "capabilities": [
+  "home",
+  "category",
+  "search",
+  "detail",
+  "play"
+ ],
+ "integrity": {
+  "files": {
+   "insav.js": "sha256-yL3jxPu+VeT8CyRn5yOGBtNeQXD85fTv4uvb0Eq67zs="
+  }
+ }
+}

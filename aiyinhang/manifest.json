@@ -1,0 +1,63 @@
+{
+ "adult": true,
+ "author": {
+  "name": "黄俊杰"
+ },
+ "capabilities": [
+  "home",
+  "category",
+  "search",
+  "detail",
+  "play"
+ ],
+ "description": "AI淫航（aiyinhangko.buzz）：精选推荐轮播、最近上新、AI成人短剧、AI成人漫剧、AI换脸、AI魔改、热播榜，搜索/选集/HLS 播放，封面高清原图。成人内容，仅限年满 18 周岁。主站打不开时在设置里换备用域名。",
+ "entry": "main.js",
+ "id": "com.huangjunjie.aiyinhang",
+ "minAppVersion": "1.0.0",
+ "name": "AI淫航",
+ "permissions": {
+  "http": [
+   "www.aiyinhangko.buzz",
+   "aiyinhangko.buzz",
+   "www.aiyinhang.buzz",
+   "aiyinhang.buzz",
+   "huangguoai.com",
+   "huangguoai.io",
+   "media.hgpicimg.cc"
+  ],
+  "media": [
+   "www.aiyinhangko.buzz",
+   "aiyinhangko.buzz",
+   "www.aiyinhang.buzz",
+   "aiyinhang.buzz",
+   "huangguoai.com",
+   "huangguoai.io",
+   "media.hgpicimg.cc",
+   "*.bnghgs.cn",
+   "*.bustvg.cn",
+   "*.efzstic.cn"
+  ]
+ },
+ "schema": 1,
+ "settings": [
+  {
+   "default": "www.aiyinhangko.buzz",
+   "key": "host",
+   "name": "站点域名（主站打不开换备用线路）",
+   "options": [
+    "www.aiyinhangko.buzz",
+    "aiyinhangko.buzz",
+    "www.aiyinhang.buzz",
+    "aiyinhang.buzz"
+   ],
+   "type": "select"
+  }
+ ],
+ "type": "shortdrama",
+ "version": "1.0.0",
+ "integrity": {
+  "files": {
+   "main.js": "sha256-lUK6bd37pUN1s9djjnpdn6J+vFNlBRsRdBTKialklLg="
+  }
+ }
+}
