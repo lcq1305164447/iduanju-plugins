@@ -1,0 +1,36 @@
+{
+ "adult": true,
+ "author": {
+  "name": "小弟"
+ },
+ "capabilities": [
+  "home",
+  "category",
+  "search",
+  "detail",
+  "play"
+ ],
+ "description": "Pornhub 视频源：首页分类、搜索、详情与多清晰度 HLS/MP4 播放（成人内容，需在片源管理中开启并通过验证后显示）",
+ "entry": "main.js",
+ "id": "com.xiaodi.pornhub",
+ "minAppVersion": "1.6.50",
+ "name": "Pornhub",
+ "permissions": {
+  "cloudflare": true,
+  "http": [
+   "pornhub.com",
+   "*.pornhub.com"
+  ],
+  "media": [
+   "*.phncdn.com",
+   "pornhub.com",
+   "*.pornhub.com"
+  ]
+ },
+ "schema": 1,
+ "type": "video",
+ "version": "1.0.2",
+ "update": {
+  "url": "https://raw.githubusercontent.com/lcq1305164447/iduanju-plugins/main/pornhub/manifest.json"
+ }
+}

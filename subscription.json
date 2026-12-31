@@ -1,0 +1,14 @@
+{
+ "name": "小弟的 i短剧插件",
+ "plugins": [
+  {
+   "adult": true,
+   "description": "Pornhub 视频源：分类、搜索、详情与多清晰度播放",
+   "id": "com.xiaodi.pornhub",
+   "manifest": "pornhub/manifest.json",
+   "name": "Pornhub",
+   "type": "video",
+   "version": "1.0.2"
+  }
+ ]
+}
