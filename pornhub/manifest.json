@@ -29,7 +29,7 @@
  },
  "schema": 1,
  "type": "video",
- "version": "1.0.2",
+ "version": "1.0.3",
  "update": {
   "url": "https://raw.githubusercontent.com/lcq1305164447/iduanju-plugins/main/pornhub/manifest.json"
  }

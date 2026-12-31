@@ -8,7 +8,7 @@
    "manifest": "pornhub/manifest.json",
    "name": "Pornhub",
    "type": "video",
-   "version": "1.0.2"
+   "version": "1.0.3"
   },
   {
    "id": "com.idj.insav.auto",
@@ -16,8 +16,8 @@
    "manifest": "insav/manifest.json",
    "type": "video",
    "adult": true,
-   "version": "1.1.10",
-   "description": "INSAV 1.1.10: 海报诊断扩展（备用图片域名探测），日志 insav-cover。"
+   "version": "1.1.11",
+   "description": "INSAV 1.1.11: 海报诊断（直连探测），日志 insav-cover。"
   },
   {
    "id": "com.avple.videosource",

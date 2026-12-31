@@ -179,6 +179,10 @@ async function diagCover(cfg, items) {
 		var raw = first.cover.replace(/\.txt$/, '');
 		var path = raw.replace(/^https?:\/\/[^/]+/, '');
 		var candidates = [['raw', raw], ['playhost', PLAY_HOST + path], ['apihost', cfg.api.replace(/\/$/, '') + path]];
+		try {
+			var rd = await host.http.request({ url: first.cover, method: 'GET', responseType: 'text', timeout: 8000, headers: coverHeaders(cfg), direct: true });
+			host.log('insav-cover', 'direct status=' + (rd && rd.status) + ' len=' + (rd && typeof rd.body === 'string' ? rd.body.length : -1));
+		} catch (ed) { host.log('insav-cover', 'direct error ' + String((ed && ed.code) || ed)); }
 		for (var ci = 0; ci < candidates.length; ci++) {
 			try {
 				var r2 = await host.http.request({ url: candidates[ci][1], method: 'GET', responseType: 'text', timeout: 8000, headers: coverHeaders(cfg) });

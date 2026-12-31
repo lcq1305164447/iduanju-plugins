@@ -2,11 +2,11 @@
  "schema": 1,
  "id": "com.idj.insav.auto",
  "name": "INSAV",
- "version": "1.1.10",
+ "version": "1.1.11",
  "author": {
   "name": "大佬666"
  },
- "description": "INSAV 1.1.10: 海报诊断扩展（备用图片域名探测），日志 insav-cover。",
+ "description": "INSAV 1.1.11: 海报诊断（直连探测），日志 insav-cover。",
  "type": "video",
  "adult": true,
  "language": [
@@ -43,7 +43,7 @@
  ],
  "integrity": {
   "files": {
-   "insav.js": "sha256-tFNe8Xxa/mcmFWpM2G+/hTHxPEzwgCNSY0LeFrZ6I9s="
+   "insav.js": "sha256-2QHIYm7RCTxd87eyEs3SukZbIQVJvF24WwG6nqQHCUg="
   }
  }
 }
